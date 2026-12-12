@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+- Stop using API scheduled for removal and the deprecated `DynamicBundle(String)` constructor reported by the Plugin Verifier.
+
 ## [1.2.0] - 2026-10-30
 
 - Show the command field on 2026.3 (build 263) via `getAuthParams`, which replaces the removed `AuthWidgetBuilder.configureWidget` API.

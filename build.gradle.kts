@@ -19,6 +19,12 @@ version = providers.gradleProperty("pluginVersion").get()
 // Set the JVM language level used to build the project.
 kotlin {
     jvmToolchain(21)
+    compilerOptions {
+        // Don't copy the platform's deprecated interface default methods (createWidget, isApplicable,
+        // loadAuthConfig, saveAuthConfig, intercept) into our classes as bridge methods. The Plugin
+        // Verifier reports those bridges as usages of API scheduled for removal.
+        jvmDefault = org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY
+    }
 }
 
 // Configure project's dependencies
