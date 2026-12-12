@@ -29,7 +29,14 @@ kotlin {
 
 // Configure project's dependencies
 repositories {
-    mavenCentral()
+    mavenCentral {
+        // IntelliJ Platform artifacts (com.jetbrains.intellij.*) are only on JetBrains' repositories. Without this
+        // filter Gradle also asks Maven Central for their version ranges, which fails the build when Maven Central
+        // rate-limits the GitHub runner (HTTP 429).
+        content {
+            excludeGroupByRegex("com\\.jetbrains\\.intellij(\\..*)?")
+        }
+    }
 
     // IntelliJ Platform Gradle Plugin Repositories Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-repositories-extension.html
     intellijPlatform {
