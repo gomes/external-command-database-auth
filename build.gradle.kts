@@ -44,6 +44,13 @@ repositories {
     }
 }
 
+// The IDE already provides the Kotlin standard library and JetBrains annotations, so don't bundle them in the plugin
+// (kotlinx-serialization pulls them in). https://plugins.jetbrains.com/docs/intellij/using-kotlin.html#kotlin-standard-library
+configurations.runtimeClasspath {
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+    exclude(group = "org.jetbrains", module = "annotations")
+}
+
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/version_catalogs.html
 dependencies {
     implementation(libs.kotlinx.serialization.json)
