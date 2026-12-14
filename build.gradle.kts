@@ -29,12 +29,26 @@ kotlin {
 
 // Configure project's dependencies
 repositories {
-    mavenCentral()
+    mavenCentral {
+        // IntelliJ Platform artifacts (com.jetbrains.intellij.*) are only on JetBrains' repositories. Without this
+        // filter Gradle also asks Maven Central for their version ranges, which fails the build when Maven Central
+        // rate-limits the GitHub runner (HTTP 429).
+        content {
+            excludeGroupByRegex("com\\.jetbrains\\.intellij(\\..*)?")
+        }
+    }
 
     // IntelliJ Platform Gradle Plugin Repositories Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-repositories-extension.html
     intellijPlatform {
         defaultRepositories()
     }
+}
+
+// The IDE already provides the Kotlin standard library and JetBrains annotations, so don't bundle them in the plugin
+// (kotlinx-serialization pulls them in). https://plugins.jetbrains.com/docs/intellij/using-kotlin.html#kotlin-standard-library
+configurations.runtimeClasspath {
+    exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+    exclude(group = "org.jetbrains", module = "annotations")
 }
 
 // Dependencies are managed with Gradle version catalog - read more: https://docs.gradle.org/current/userguide/version_catalogs.html
